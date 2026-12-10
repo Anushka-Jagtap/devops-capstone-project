@@ -1,135 +1,106 @@
-# DevOps Capstone Template
+# IBM DevOps and Software Engineering Capstone
 
-![Build Status](https://github.com/elazkany/devops-capstone-project/actions/workflows/ci-build.yaml/badge.svg)
+## Project Overview
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Python 3.9](https://img.shields.io/badge/Python-3.9-green.svg)](https://shields.io/)
+This project is a Flask-based REST API microservice for managing customer account information. It demonstrates key concepts from the IBM DevOps and Software Engineering Capstone, including REST API development, test-driven development, containerization, and CI/CD automation.
 
-This repository contains the starter code for the project in [**IBM-CD0285EN-SkillsNetwork DevOps Capstone Project**](https://www.coursera.org/learn/devops-capstone-project?specialization=devops-and-software-engineering) which is part of the [**IBM DevOps and Software Engineering Professional Certificate**](https://www.coursera.org/professional-certificates/devops-and-software-engineering)
+The application follows a Model-View-Controller (MVC) structure, separating business logic, database operations, and API routes.
 
-## Usage
+## Key Features
 
-You should use this template to start your DevOps Capstone project. It contains all of the code that you will need to get started.
+- Customer account management through RESTful API endpoints.
+- CRUD operations for account records.
+- PostgreSQL database integration.
+- Input validation and error handling.
+- Automated testing using Python testing tools.
+- Docker-based containerization.
+- Kubernetes deployment configuration.
+- CI/CD pipeline configuration using GitHub Actions and Tekton.
 
-Do Not fork this code! It is meant to be used by pressing the  <span style=color:white;background:green>**Use this Template**</span> button in GitHub. This will copy the code to your own repository with no connection back to the original repository like a fork would. This is what you want.
+*Feature availability and execution depend on the configured development environment.*
 
-## Development Environment
+## Technology Stack
 
-These labs are designed to be executed in the IBM Developer Skills Network Cloud IDE with OpenShift. Please use the links provided in the Coursera Capstone project to access the lab environment.
+| Technology | Purpose |
+|---|---|
+| Python | Backend development |
+| Flask | REST API framework |
+| PostgreSQL | Database management |
+| Docker | Application containerization |
+| Kubernetes | Container orchestration |
+| Git & GitHub | Version control |
+| GitHub Actions | Continuous Integration |
+| Tekton | CI/CD pipeline automation |
+| Nose / Pytest | Automated testing |
 
-Once you are in the lab environment, you can initialize it with `bin/setup.sh` by sourcing it. (*Note: DO NOT run this program as a bash script. It sets environment variable and so must be sourced*):
-
-```bash
-source bin/setup.sh
-```
-
-This will install Python 3.9, make it the default, modify the bash prompt, create a Python virtual environment and activate it.
-
-After sourcing it you prompt should look like this:
-
-```bash
-(venv) theia:project$
-```
-
-## Useful commands
-
-Under normal circumstances you should not have to run these commands. They are performed automatically at setup but may be useful when things go wrong:
-
-### Activate the Python 3.9 virtual environment
-
-You can activate the Python 3.9 environment with:
-
-```bash
-source ~/venv/bin/activate
-```
-
-### Installing Python dependencies
-
-These dependencies are installed as part of the setup process but should you need to install them again, first make sure that the Python 3.9 virtual environment is activated and then use the `make install` command:
-
-```bash
-make install
-```
-
-### Starting the Postgres Docker container
-
-The labs use Postgres running in a Docker container. If for some reason the service is not available you can start it with:
-
-```bash
-make db
-```
-
-You can use the `docker ps` command to make sure that postgres is up and running.
-
-## Project layout
-
-The code for the microservice is contained in the `service` package. All of the test are in the `tests` folder. The code follows the **Model-View-Controller** pattern with all of the database code and business logic in the model (`models.py`), and all of the RESTful routing on the controller (`routes.py`).
+## Project Structure
 
 ```text
-├── service         <- microservice package
-│   ├── common/     <- common log and error handlers
-│   ├── config.py   <- Flask configuration object
-│   ├── models.py   <- code for the persistent model
-│   └── routes.py   <- code for the REST API routes
-├── setup.cfg       <- tools setup config
-└── tests                       <- folder for all of the tests
-    ├── factories.py            <- test factories
-    ├── test_cli_commands.py    <- CLI tests
-    ├── test_models.py          <- model unit tests
-    └── test_routes.py          <- route unit tests
+devops-capstone-project/
+│
+├── service/                 # Flask application
+│   ├── common/              # Shared utilities
+│   ├── config.py            # Application configuration
+│   ├── models.py            # Database models
+│   └── routes.py            # REST API endpoints
+│
+├── tests/                   # Automated tests
+├── deploy/                  # Deployment configurations
+├── tekton/                  # Tekton pipeline definitions
+├── .github/workflows/       # GitHub Actions workflows
+├── bin/                     # Setup scripts
+├── Dockerfile               # Container configuration
+├── Makefile                 # Development commands
+├── requirements.txt         # Python dependencies
+└── README.md
 ```
 
-## Data Model
+## API Functionality
 
-The Account model contains the following fields:
+The service is designed to support the following account operations:
 
-| Name | Type | Optional |
-|------|------|----------|
-| id | Integer| False |
-| name | String(64) | False |
-| email | String(64) | False |
-| address | String(256) | False |
-| phone_number | String(32) | True |
-| date_joined | Date | False |
+| HTTP Method | Operation | Description |
+|---|---|---|
+| POST | Create | Add a customer account |
+| GET | Read | Retrieve an account |
+| GET | List | Retrieve account records |
+| PUT | Update | Modify account details |
+| DELETE | Delete | Remove an account |
 
-## Your Task
+## Database Design
 
-Complete this microservice by implementing REST API's for `READ`, `UPDATE`, `DELETE`, and `LIST` while maintaining **95%** code coverage. In true **Test Driven Development** fashion, first write tests for the code you "wish you had", and then write the code to make them pass.
+The application uses a PostgreSQL database to persist customer account information.
 
-## Local Kubernetes Development
+The Account model includes:
 
-This repo can also be used for local Kubernetes development. It is not advised that you run these commands in the Cloud IDE environment. The purpose of these commands are to simulate the Cloud IDE environment locally on your computer. 
+- ID
+- Name
+- Email
+- Address
+- Phone Number
+- Date Joined
 
-At a minimum, you will need [Docker Desktop](https://www.docker.com/products/docker-desktop) installed on your computer. For the full development environment, you will also need [Visual Studio Code](https://code.visualstudio.com) with the [Remote Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension from the Visual Studio Marketplace. All of these can be installed manually by clicking on the links above or you can use a package manager like **Homebrew** on Mac of **Chocolatey** on Windows.
+## DevOps Concepts
 
-Please only use these commands for working stand-alone on your own computer with the VSCode Remote Container environment provided.
+This project includes configurations demonstrating several DevOps practices:
 
-1. Bring up a local K3D Kubernetes cluster
+- **Version Control:** Managing source code with Git and GitHub.
+- **Continuous Integration:** Automating build and test workflows.
+- **Containerization:** Packaging the application using Docker.
+- **Orchestration:** Kubernetes deployment configurations.
+- **Continuous Delivery:** Pipeline definitions using Tekton.
+- **Test-Driven Development:** Writing tests to validate application behavior.
 
-    ```bash
-    $ make cluster
-    ```
+## Project Attribution
 
-2. Install Tekton
+This project is based on the IBM DevOps and Software Engineering Capstone project implementation.
 
-    ```bash
-    $ make tekton
-    ```
+Original repository: https://github.com/elazkany/devops-capstone-project
 
-3. Install the ClusterTasks that the Cloud IDE has
+Course: IBM DevOps and Software Engineering Professional Certificate.
 
-    ```bash
-    $ make clustertasks
-    ```
-
-You can now perform Tekton development locally, just like in the Cloud IDE lab environment.
-
-## Author
-
-[John Rofrano](https://www.coursera.org/instructor/johnrofrano), Senior Technical Staff Member, DevOps Champion, @ IBM Research, and Instructor @ Coursera
+The original implementation and its contributors are acknowledged. This repository is maintained as a learning and demonstration project.
 
 ## License
 
-Licensed under the Apache License. See [LICENSE](LICENSE)
-
-## <h3 align="center"> © IBM Corporation 2022. All rights reserved. <h3/>
+This project includes the Apache License 2.0. Refer to the LICENSE file for details.
